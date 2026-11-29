@@ -9,16 +9,21 @@ from validators import validate_password
 class AuthService:
     """Сервис управления учётными записями."""
 
-    def __init__(self):
+    def __init__(self, database=":memory:"):
+        """Инициализирует сервис и хранилище пользователей."""
+
         self._current_user = None
-        self._db = sqlite3.connect(":memory:")
+
+        self._db = sqlite3.connect(database)
 
         self._db.execute("""
-            CREATE TABLE users (
+            CREATE TABLE IF NOT EXISTS users (
                 username TEXT PRIMARY KEY,
                 password_hash TEXT
             )
         """)
+
+        self._db.commit()
 
     def register(self, username, password):
         """Регистрирует нового пользователя."""
@@ -137,6 +142,11 @@ class AuthService:
         self._db.commit()
 
         self.logout()
+
+    def close(self):
+        """Закрывает соединение с базой данных."""
+
+        self._db.close()
 
     @property
     def current_user(self):

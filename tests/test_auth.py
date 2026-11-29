@@ -230,3 +230,34 @@ def test_delete_account():
             "student",
             "Password123"
         )
+
+def test_users_persist_after_restart(tmp_path):
+    database = tmp_path / "users.db"
+
+    # Первый запуск программы.
+    first_auth = AuthService(database)
+
+    first_auth.register(
+        "student",
+        "Password123"
+    )
+
+    first_auth.close()
+
+    # Повторный запуск программы.
+    second_auth = AuthService(database)
+
+    try:
+        assert second_auth.user_exists("student")
+
+        assert second_auth.authenticate(
+            "student",
+            "Password123"
+        )
+
+        # Учётная запись сохраняется,
+        # но активная сессия не восстанавливается.
+        assert second_auth.current_user is None
+
+    finally:
+        second_auth.close()
