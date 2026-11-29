@@ -150,3 +150,20 @@ def test_logout():
 
     with pytest.raises(PermissionError):
         auth.require_user()
+
+def test_get_profile():
+    auth = AuthService()
+
+    with pytest.raises(PermissionError):
+        auth.get_profile()
+
+    auth.register("student", "Password123")
+    auth.login("student", "Password123")
+
+    profile = auth.get_profile()
+
+    assert profile == {
+        "username": "student"
+    }
+
+    assert "password_hash" not in profile

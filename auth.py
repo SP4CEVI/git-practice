@@ -95,6 +95,15 @@ class AuthService:
 
         self._current_user = None
 
+    def get_profile(self):
+        """Возвращает данные текущего пользователя."""
+
+        username = self.require_user()
+
+        return {
+            "username": username
+        }
+
     @property
     def current_user(self):
         """Возвращает логин текущего пользователя."""
