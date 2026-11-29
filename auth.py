@@ -68,4 +68,7 @@ class AuthService:
         if row is None:
             return False
 
-        return verify_password(password, row[0])
+        if not verify_password(password, row[0]):
+            raise ValueError("Неверный логин или пароль")
+
+        return True

@@ -72,3 +72,17 @@ def test_authenticate_user():
         "student",
         "Password123"
     ) is True
+
+def test_invalid_password():
+    auth = AuthService()
+
+    auth.register("student", "Password123")
+
+    with pytest.raises(
+        ValueError,
+        match="Неверный логин или пароль"
+    ):
+        auth.authenticate(
+            "student",
+            "WrongPassword"
+        )
