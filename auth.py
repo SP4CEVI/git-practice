@@ -122,6 +122,22 @@ class AuthService:
 
         self._db.commit()
 
+    def delete_account(self, password):
+        """Удаляет учётную запись текущего пользователя."""
+
+        username = self.require_user()
+
+        self.authenticate(username, password)
+
+        self._db.execute(
+            "DELETE FROM users WHERE username = ?",
+            (username,)
+        )
+
+        self._db.commit()
+
+        self.logout()
+
     @property
     def current_user(self):
         """Возвращает логин текущего пользователя."""

@@ -206,3 +206,27 @@ def test_change_password():
         "student",
         "NewPassword456"
     )
+
+def test_delete_account():
+    auth = AuthService()
+
+    auth.register("student", "Password123")
+    auth.login("student", "Password123")
+
+    # Удаление с неправильным паролем запрещено.
+    with pytest.raises(ValueError):
+        auth.delete_account("WrongPassword")
+
+    assert auth.user_exists("student")
+
+    # Удаление с правильным паролем.
+    auth.delete_account("Password123")
+
+    assert not auth.user_exists("student")
+    assert auth.current_user is None
+
+    with pytest.raises(ValueError):
+        auth.authenticate(
+            "student",
+            "Password123"
+        )
