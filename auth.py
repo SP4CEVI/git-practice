@@ -80,6 +80,16 @@ class AuthService:
 
         self._current_user = username.strip()
 
+    def require_user(self):
+        """Проверяет наличие активной сессии."""
+
+        if self._current_user is None:
+            raise PermissionError(
+                "Необходимо войти в систему"
+            )
+
+        return self._current_user
+
     @property
     def current_user(self):
         """Возвращает логин текущего пользователя."""

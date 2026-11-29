@@ -12,6 +12,12 @@ def main():
     b = float(input("Второе число: "))
     print("Результат:", round(OPERATIONS[op](a, b), 4))
 
+def run_calculator(auth):
+    """Запускает калькулятор после проверки авторизации."""
+
+    auth.require_user()
+
+    return main()
 
 if __name__ == "__main__":
     main()

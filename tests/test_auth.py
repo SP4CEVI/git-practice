@@ -1,5 +1,7 @@
 import pytest
 
+import main
+
 from auth import AuthService
 
 
@@ -109,3 +111,29 @@ def test_login_creates_session():
     auth.login("student", "Password123")
 
     assert auth.current_user == "student"
+
+def test_calculator_requires_login(monkeypatch):
+    auth = AuthService()
+
+    calls = []
+
+    monkeypatch.setattr(
+        main,
+        "main",
+        lambda: calls.append("calculation")
+    )
+
+    with pytest.raises(
+        PermissionError,
+        match="Необходимо войти в систему"
+    ):
+        main.run_calculator(auth)
+
+    assert calls == []
+
+    auth.register("student", "Password123")
+    auth.login("student", "Password123")
+
+    main.run_calculator(auth)
+
+    assert calls == ["calculation"]
