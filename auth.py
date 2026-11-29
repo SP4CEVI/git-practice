@@ -3,6 +3,7 @@
 import sqlite3
 
 from config import MIN_PASSWORD_LENGTH
+from security import hash_password
 
 
 class AuthService:
@@ -34,9 +35,14 @@ class AuthService:
         if self.user_exists(username):
             raise ValueError("Пользователь уже существует")
 
+        password_hash = hash_password(password)
+
         self._db.execute(
-            "INSERT INTO users (username) VALUES (?)",
-            (username,)
+            """
+            INSERT INTO users (username, password_hash)
+            VALUES (?, ?)
+            """,
+            (username, password_hash)
         )
 
         self._db.commit()

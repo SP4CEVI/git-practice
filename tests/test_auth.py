@@ -39,3 +39,26 @@ def test_short_password():
         match="Пароль должен содержать минимум 8 символов"
     ):
         auth.register("student", "123")
+
+def test_password_is_hashed():
+    auth = AuthService()
+
+    password = "Password123"
+
+    auth.register("student", password)
+    auth.register("teacher", password)
+
+    first_hash = auth._db.execute(
+        "SELECT password_hash FROM users WHERE username = ?",
+        ("student",)
+    ).fetchone()[0]
+
+    second_hash = auth._db.execute(
+        "SELECT password_hash FROM users WHERE username = ?",
+        ("teacher",)
+    ).fetchone()[0]
+
+    assert first_hash is not None
+    assert first_hash != password
+    assert password not in first_hash
+    assert first_hash != second_hash
