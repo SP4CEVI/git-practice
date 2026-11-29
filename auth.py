@@ -3,7 +3,7 @@
 import sqlite3
 
 from config import MIN_PASSWORD_LENGTH
-from security import hash_password
+from security import hash_password, verify_password
 
 
 class AuthService:
@@ -56,3 +56,16 @@ class AuthService:
         ).fetchone()
 
         return row is not None
+
+    def authenticate(self, username, password):
+        """Проверяет логин и пароль пользователя."""
+
+        row = self._db.execute(
+            "SELECT password_hash FROM users WHERE username = ?",
+            (username.strip(),)
+        ).fetchone()
+
+        if row is None:
+            return False
+
+        return verify_password(password, row[0])

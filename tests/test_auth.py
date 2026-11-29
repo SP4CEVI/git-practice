@@ -62,3 +62,13 @@ def test_password_is_hashed():
     assert first_hash != password
     assert password not in first_hash
     assert first_hash != second_hash
+
+def test_authenticate_user():
+    auth = AuthService()
+
+    auth.register("student", "Password123")
+
+    assert auth.authenticate(
+        "student",
+        "Password123"
+    ) is True
