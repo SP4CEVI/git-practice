@@ -90,6 +90,11 @@ class AuthService:
 
         return self._current_user
 
+    def logout(self):
+        """Завершает текущую пользовательскую сессию."""
+
+        self._current_user = None
+
     @property
     def current_user(self):
         """Возвращает логин текущего пользователя."""

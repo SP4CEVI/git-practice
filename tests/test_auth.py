@@ -137,3 +137,16 @@ def test_calculator_requires_login(monkeypatch):
     main.run_calculator(auth)
 
     assert calls == ["calculation"]
+
+def test_logout():
+    auth = AuthService()
+
+    auth.register("student", "Password123")
+    auth.login("student", "Password123")
+
+    auth.logout()
+
+    assert auth.current_user is None
+
+    with pytest.raises(PermissionError):
+        auth.require_user()
