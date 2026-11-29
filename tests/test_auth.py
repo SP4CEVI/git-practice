@@ -86,3 +86,15 @@ def test_invalid_password():
             "student",
             "WrongPassword"
         )
+
+def test_unknown_user():
+    auth = AuthService()
+
+    with pytest.raises(
+        ValueError,
+        match="Неверный логин или пароль"
+    ):
+        auth.authenticate(
+            "unknown",
+            "Password123"
+        )

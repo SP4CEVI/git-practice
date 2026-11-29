@@ -65,10 +65,7 @@ class AuthService:
             (username.strip(),)
         ).fetchone()
 
-        if row is None:
-            return False
-
-        if not verify_password(password, row[0]):
+        if row is None or not verify_password(password, row[0]):
             raise ValueError("Неверный логин или пароль")
 
         return True
