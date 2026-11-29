@@ -2,6 +2,8 @@
 
 import sqlite3
 
+from config import MIN_PASSWORD_LENGTH
+
 
 class AuthService:
     """Сервис управления учётными записями."""
@@ -22,6 +24,12 @@ class AuthService:
 
         if not username:
             raise ValueError("Логин не может быть пустым")
+
+        if len(password) < MIN_PASSWORD_LENGTH:
+            raise ValueError(
+                f"Пароль должен содержать минимум "
+                f"{MIN_PASSWORD_LENGTH} символов"
+            )
 
         if self.user_exists(username):
             raise ValueError("Пользователь уже существует")

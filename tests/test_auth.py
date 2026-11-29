@@ -30,3 +30,12 @@ def test_empty_username():
             match="Логин не может быть пустым"
         ):
             auth.register(username, "Password123")
+
+def test_short_password():
+    auth = AuthService()
+
+    with pytest.raises(
+        ValueError,
+        match="Пароль должен содержать минимум 8 символов"
+    ):
+        auth.register("student", "123")
