@@ -18,6 +18,10 @@ class AuthService:
 
     def register(self, username, password):
         """Регистрирует нового пользователя."""
+        username = username.strip()
+
+        if not username:
+            raise ValueError("Логин не может быть пустым")
 
         if self.user_exists(username):
             raise ValueError("Пользователь уже существует")
@@ -34,7 +38,7 @@ class AuthService:
 
         row = self._db.execute(
             "SELECT username FROM users WHERE username = ?",
-            (username,)
+            (username.strip(),)
         ).fetchone()
 
         return row is not None

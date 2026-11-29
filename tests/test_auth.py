@@ -20,3 +20,13 @@ def test_duplicate_username():
         match="Пользователь уже существует"
     ):
         auth.register("student", "AnotherPassword")
+
+def test_empty_username():
+    auth = AuthService()
+
+    for username in ("", "   "):
+        with pytest.raises(
+            ValueError,
+            match="Логин не может быть пустым"
+        ):
+            auth.register(username, "Password123")
