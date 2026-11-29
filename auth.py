@@ -10,6 +10,7 @@ class AuthService:
     """Сервис управления учётными записями."""
 
     def __init__(self):
+        self._current_user = None
         self._db = sqlite3.connect(":memory:")
 
         self._db.execute("""
@@ -69,3 +70,18 @@ class AuthService:
             raise ValueError("Неверный логин или пароль")
 
         return True
+
+    def login(self, username, password):
+        """Выполняет вход и создаёт пользовательскую сессию."""
+
+        self._current_user = None
+
+        self.authenticate(username, password)
+
+        self._current_user = username.strip()
+
+    @property
+    def current_user(self):
+        """Возвращает логин текущего пользователя."""
+
+        return self._current_user

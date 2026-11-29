@@ -98,3 +98,14 @@ def test_unknown_user():
             "unknown",
             "Password123"
         )
+
+def test_login_creates_session():
+    auth = AuthService()
+
+    auth.register("student", "Password123")
+
+    assert auth.current_user is None
+
+    auth.login("student", "Password123")
+
+    assert auth.current_user == "student"
