@@ -167,3 +167,42 @@ def test_get_profile():
     }
 
     assert "password_hash" not in profile
+
+def test_change_password():
+    auth = AuthService()
+
+    auth.register("student", "Password123")
+    auth.login("student", "Password123")
+
+    # Неправильный текущий пароль.
+    with pytest.raises(ValueError):
+        auth.change_password(
+            "WrongPassword",
+            "NewPassword456"
+        )
+
+    # Новый пароль не соответствует требованиям.
+    with pytest.raises(ValueError):
+        auth.change_password(
+            "Password123",
+            "123"
+        )
+
+    # Успешная смена пароля.
+    auth.change_password(
+        "Password123",
+        "NewPassword456"
+    )
+
+    # Старый пароль больше не работает.
+    with pytest.raises(ValueError):
+        auth.authenticate(
+            "student",
+            "Password123"
+        )
+
+    # Новый пароль работает.
+    assert auth.authenticate(
+        "student",
+        "NewPassword456"
+    )

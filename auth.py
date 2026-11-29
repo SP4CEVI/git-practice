@@ -2,8 +2,8 @@
 
 import sqlite3
 
-from config import MIN_PASSWORD_LENGTH
 from security import hash_password, verify_password
+from validators import validate_password
 
 
 class AuthService:
@@ -27,11 +27,7 @@ class AuthService:
         if not username:
             raise ValueError("Логин не может быть пустым")
 
-        if len(password) < MIN_PASSWORD_LENGTH:
-            raise ValueError(
-                f"Пароль должен содержать минимум "
-                f"{MIN_PASSWORD_LENGTH} символов"
-            )
+        validate_password(password)
 
         if self.user_exists(username):
             raise ValueError("Пользователь уже существует")
@@ -103,6 +99,28 @@ class AuthService:
         return {
             "username": username
         }
+
+    def change_password(self, current_password, new_password):
+        """Изменяет пароль текущего пользователя."""
+
+        username = self.require_user()
+
+        self.authenticate(username, current_password)
+
+        validate_password(new_password)
+
+        new_hash = hash_password(new_password)
+
+        self._db.execute(
+            """
+            UPDATE users
+            SET password_hash = ?
+            WHERE username = ?
+            """,
+            (new_hash, username)
+        )
+
+        self._db.commit()
 
     @property
     def current_user(self):
