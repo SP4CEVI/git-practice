@@ -9,3 +9,14 @@ def test_register_user():
     auth.register("student", "Password123")
 
     assert auth.user_exists("student")
+
+def test_duplicate_username():
+    auth = AuthService()
+
+    auth.register("student", "Password123")
+
+    with pytest.raises(
+        ValueError,
+        match="Пользователь уже существует"
+    ):
+        auth.register("student", "AnotherPassword")

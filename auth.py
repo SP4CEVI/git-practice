@@ -19,6 +19,9 @@ class AuthService:
     def register(self, username, password):
         """Регистрирует нового пользователя."""
 
+        if self.user_exists(username):
+            raise ValueError("Пользователь уже существует")
+
         self._db.execute(
             "INSERT INTO users (username) VALUES (?)",
             (username,)
